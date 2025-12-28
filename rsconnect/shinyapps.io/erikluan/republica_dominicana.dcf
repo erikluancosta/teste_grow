@@ -1,0 +1,12 @@
+name: republica_dominicana
+title: republica_dominicana
+username: erikluan
+account: erikluan
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 16251897
+bundleId: 11372967
+url: https://erikluan.shinyapps.io/republica_dominicana/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
