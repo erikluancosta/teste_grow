@@ -292,7 +292,7 @@ mod_grow_landing_ui <- function(id,
 
   background-image:
     var(--grow-hero-bg),
-    linear-gradient(180deg, rgba(140,140,140,1) 0%, rgba(42,42,42,1) 64%, rgba(16,16,16,1) 100%);
+    linear-gradient(180deg, rgba(140,140,140,1) 0%, rgba(42,42,42,1) 80%, rgba(16,16,16,1) 100%);
   background-size: cover, cover;
   background-position: center, center;
 }
@@ -402,7 +402,7 @@ mod_grow_landing_ui <- function(id,
   background: rgba(255,255,255,0.06);
 }
 .grow-logo img{
-  max-height: 42px;
+  max-height: 50px;
   width: auto;
   display:block;
 }
@@ -416,7 +416,7 @@ mod_grow_landing_ui <- function(id,
   align-items: center;
   justify-content: space-between;
   gap: 48px;
-  padding: 28px 0 46px;
+  padding: 20px 35 20px;
 }
 .grow-bullets-left{ flex: 1.05; }
 .grow-bullets-right{ flex: 0.95; display:flex; justify-content:flex-end; }
@@ -439,15 +439,14 @@ mod_grow_landing_ui <- function(id,
 }
 .grow-bullet-text{
   color: var(--grow-gray);
-  font-size: clamp(18px, 1.65vw, 28px);
+  font-size: clamp(18px, 1.65vw, 20px);
   line-height: 1.45;
   font-weight: 500;
 }
 
 .grow-photo{
   width: min(520px, 42vw);
-  aspect-ratio: 4/3;
-  border-radius: 14px;
+  border-radius: 0px;
   overflow:hidden;
   display:flex;
   align-items:center;
@@ -625,6 +624,7 @@ mod_grow_landing_ui <- function(id,
    CHART
 ------------------------------------------------------------ */
 .grow-chart{ background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); }
+
 .grow-chart-title{
   text-align:center;
   font-size: clamp(28px, 3.2vw, 50px);
@@ -638,76 +638,126 @@ mod_grow_landing_ui <- function(id,
   font-weight: 500;
   margin: 0 0 38px;
 }
+
+/* CARD com mais “respiro” (padding maior e um pouco mais largo) */
 .grow-chart-card{
   margin: 0 auto;
-  width: min(1000px, 92vw);
+  width: min(1180px, 94vw);
   background: #fff;
-  border-radius: var(--grow-radius-xl);
+  border-radius: 32px;
   box-shadow: 0 18px 34px rgba(0,0,0,0.18);
-  padding: 34px 30px 26px;
+  padding: 56px 64px 44px;
   overflow: hidden;
 }
+
 .grow-chart-split{
   display:flex;
-  gap: 64px;
+  gap: 96px;                /* mais espaço entre 50- e 50+ */
   align-items: stretch;
   justify-content: space-between;
 }
+
 .grow-chart-panel{
   flex: 1;
   display:flex;
   flex-direction: column;
 }
+
 .grow-chart-panel-title{
   text-align:center;
   font-weight: 900;
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 28px;
+  margin-bottom: 16px;
 }
 
+/* --- BARRAS --- */
 .grow-bars{
-  height: 240px;
+  --grow-year-h: 52px;       /* “faixa” reservada para o ano */
+  height: 320px;
   display:grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 28px;
-  align-items:end;
-  padding: 0 6px;
+  column-gap: 38px;
+  align-items: stretch;
+  padding: 0 28px;
   position: relative;
 }
+
+/* linha cinza entre barra e ano (igual nos dois painéis) */
 .grow-bars::after{
   content:'';
   position:absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 2px;
-  background: rgba(0,0,0,0.06);
+  left: 28px;
+  right: 28px;
+  bottom: var(--grow-year-h);
+  height: 1px;               /* mais fino como no mock */
+  background: rgba(0,0,0,0.10);
 }
+
+/* coluna */
 .grow-bar-wrap{
   display:flex;
   flex-direction: column;
   align-items:center;
-  justify-content:flex-end;
   min-width: 0;
+  height: 100%;
 }
+
+/* área de cima: valor + barra */
+.grow-bar-top{
+  flex: 1;
+  width: 100%;
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:flex-end;
+}
+
 .grow-bar-value{
   font-weight: 900;
-  font-size: 26px;
+  font-size: 30px;
   color: #111;
   text-align:center;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
+
+/* barra mais “fina” e com sombra mais leve */
 .grow-bar{
-  width: min(92px, 100%);
-  border-radius: 6px;
+  width: 72px;               /* <<< afina aqui */
+  max-width: 100%;
+  border-radius: 8px;
   box-shadow: 0 10px 16px rgba(0,0,0,0.08);
 }
 .grow-bar.is-navy{ background: #172642; }
 .grow-bar.is-red{ background: var(--grow-red); }
 
+/* ano fica abaixo da linha, alinhado e consistente */
 .grow-bar-year{
-  margin-top: 14px;
-  font-size: 20px;
+  height: var(--grow-year-h);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  font-size: 22px;
   color: #222;
   font-weight: 500;
+  padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   Responsivo (chart)
+------------------------------------------------------------ */
+@media (max-width: 520px){
+  .grow-chart-card{ padding: 34px 20px 28px; }
+  .grow-chart-split{ gap: 46px; }
+  .grow-bars{
+    column-gap: 16px;
+    padding: 0 10px;
+    height: 290px;
+    --grow-year-h: 46px;
+  }
+  .grow-bars::after{ left: 10px; right: 10px; }
+  .grow-bar{ width: 56px; }
+  .grow-bar-value{ font-size: 24px; }
+  .grow-bar-year{ font-size: 18px; }
 }
 
 /* ------------------------------------------------------------
@@ -1265,9 +1315,9 @@ mod_grow_landing_server <- function(id,
     output$growth_chart_ui <- renderUI({
       df <- growth_df()
       
-      max_height <- 175
+      # um pouco mais alto pra dar “respiro” como no mock
+      max_height <- 210
       
-      # >>> AGORA: escala única (máximo global) para ambos os painéis
       max_global <- max(df$value, na.rm = TRUE)
       if (!is.finite(max_global) || max_global <= 0) max_global <- 1
       
@@ -1278,13 +1328,17 @@ mod_grow_landing_server <- function(id,
         bars <- lapply(seq_len(nrow(d)), function(i) {
           v <- d$value[i]
           y <- d$year[i]
-          
           h <- if (is.finite(v)) round((v / max_global) * max_height) else 0
           
           tags$div(
             class = "grow-bar-wrap",
-            tags$div(class = "grow-bar-value", fmt_pct(v)),
-            tags$div(class = paste("grow-bar", bar_class), style = sprintf("height:%dpx;", h)),
+            # topo: valor + barra (fica acima da linha)
+            tags$div(
+              class = "grow-bar-top",
+              tags$div(class = "grow-bar-value", fmt_pct(v)),
+              tags$div(class = paste("grow-bar", bar_class), style = sprintf("height:%dpx;", h))
+            ),
+            # ano: fica abaixo da linha
             tags$div(class = "grow-bar-year", as.character(y))
           )
         })
@@ -1301,6 +1355,7 @@ mod_grow_landing_server <- function(id,
         tags$div(class = "grow-chart-panel", make_panel("50+", "is-red"))
       )
     })
+    
     
     # ---- contato ----
     submission <- reactiveVal(NULL)
