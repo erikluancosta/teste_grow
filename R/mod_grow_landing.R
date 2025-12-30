@@ -714,7 +714,7 @@ mod_grow_landing_ui <- function(id,
 
 .grow-bar-value{
   font-weight: 900;
-  font-size: 30px;
+  font-size: 22px;
   color: #111;
   text-align:center;
   margin-bottom: 14px;

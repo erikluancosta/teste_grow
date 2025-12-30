@@ -458,7 +458,7 @@ mapa_ui <- function(id, show_hero = TRUE) {
             id    = ns("tabela_body"),
             class = "map-table-wrapper",
             uiOutput(ns("tabela_title_ui")),
-            uiOutput(ns("tabela_caption_ui")),
+           # uiOutput(ns("tabela_caption_ui")),
             DTOutput(ns("tabela_mapa"))
           )
         )
@@ -753,7 +753,7 @@ mapa_server <- function(id, adm1, adm2) {
         
         if (!is.null(tipo) && tipo == "pct") {
           pal <- colorNumeric(
-            palette  = c("#fee2e2", "#fca5a5", "#ef4444", "#ed2327"),
+            palette  = c("#FFF1F2", "#FECACA", "#FB7185", "#ED2327"),
             domain   = vals,
             na.color = "transparent"
           )
